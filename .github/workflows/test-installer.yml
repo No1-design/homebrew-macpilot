@@ -6,7 +6,7 @@ on:
 
 jobs:
   test:
-runs-on: macos-15-intel
+    runs-on: macos-15-intel
 
     steps:
       - name: Download installer script
