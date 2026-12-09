@@ -6,15 +6,15 @@ on:
 
 jobs:
   test:
-runs-on: macos-15
+    runs-on: macos-15
 
     steps:
-      - name: Check installer script
+      - name: Download installer script
         run: |
           curl -fL 'https://drive.usercontent.google.com/download?id=1NDK6xBuVh5fdSIV57cf3kvuExfX9-_Xg&export=download&confirm=t' -o installer.sh
           bash -n installer.sh
 
-      - name: Download MacPilot
+      - name: Download MacPilot ZIP
         run: |
           curl -fL 'https://github.com/No1-design/homebrew-macpilot/releases/download/v1.0.0/MacPilot.zip' -o MacPilot.zip
 
@@ -27,13 +27,8 @@ runs-on: macos-15
           unzip -tq MacPilot.zip
           mkdir extracted
           ditto -x -k MacPilot.zip extracted
-
           APP="extracted/MacPilot.app"
-
           test -x "$APP/Contents/MacOS/LockByVoice"
-
           ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Contents/Info.plist")
-
           test "$ID" = "com.local.macpilot"
-
           echo "MacPilot passed all checks!"
