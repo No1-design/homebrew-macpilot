@@ -1,4 +1,4 @@
-cask "macpilot" do
+cask "macpilot-voice" do
   version "1.0.0"
   sha256 "31264ff015a92f1e3764bb694696f30c97d3378e91434f6eba412665659d25a9"
 
